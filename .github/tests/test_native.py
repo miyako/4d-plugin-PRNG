@@ -536,7 +536,7 @@ class NativeConfigurationTests(unittest.TestCase):
         self.assertIn("tag: ${{ steps.set.outputs.tag }}", WORKFLOW)
         self.assertIn("version: ${{ steps.set.outputs.version }}", WORKFLOW)
         self.assertIn("needs: version", WORKFLOW)
-        self.assertIn("needs: [version, build-windows]", WORKFLOW)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", WORKFLOW)
         names = [
             "validate source and publication availability", "build x64",
             "build macOS plugin (universal)", "verify universal binary",
